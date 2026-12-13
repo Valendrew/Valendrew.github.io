@@ -1,0 +1,26 @@
+html:root{background:#f8f6f0;color:#202322;--line:#cfcfc6}
+body:not(.night){max-width:1170px}
+header .brand{display:flex;align-items:center;gap:12px;font:650 22px Man;letter-spacing:-.05em}
+.brand span{padding-top:0px}
+.brand svg{width:37px}
+header{height:78px}
+main h1,main .chapter h2,main .steel h4,main.work h1,main .copy h1,main .bench h1,main .method h2{font-family:Man,Arial,sans-serif;font-weight:600;letter-spacing:-.055em}
+main .chapter h2,main .method h2{font-size:clamp(39px,4vw,55px)}
+main .steel h4{font-size:clamp(29px,3vw,42px)}
+main.work p{font:18px/1.49 Plex;max-width:50ch;margin:18px 0}
+main.work{align-items:start}
+main.work form{padding:25px;border:1px solid var(--line);border-radius:8px}
+.night footer{color:#c3cbc6}
+@media(prefers-color-scheme:dark){html:root:has(.bench){background:#191d1d;color:#edece6;--line:#555}}
+html:root:has(.night){background:#181b1c}
+@media(max-width:760px){header .brand{gap:7px;font-size:21px}header .brand svg{width:28px}main.work form{padding:15px}header{height:65px}header nav a,header>a:not(.brand){font-size:13px}}
+.brand em{font-weight:430;font-style:normal}
+.work details{border-top:1px solid var(--line);font-size:16px}
+.work details summary{font-weight:650;margin:17px 0}
+.work details p{font-size:16px}
+.work h1{line-height:1.1}
+.separate{padding:0 0 10px;font:16px/1.45 Plex;border:0}.separate p{max-width:72ch}.separate summary{font:600 16px Man}
+
+.work aside{background:#df8d5717;padding:clamp(18px,3vw,38px);border-radius:8px}
+.work aside h2{font:600 26px Man;letter-spacing:-.04em}
+.work aside .primary{white-space:normal;text-align:center;max-width:100%;font-size:16px}
