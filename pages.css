@@ -19,6 +19,10 @@ main.work form{padding:25px;border:1px solid var(--line);border-radius:8px}
 .work h1{line-height:1.1}
 .separate{padding:0 0 10px;font:16px/1.45 Plex;border:0}.separate p{max-width:72ch}.separate summary{font:600 16px Man}
 
-.work aside{background:#df8d5717;padding:clamp(18px,3vw,38px);border-radius:8px}
-.work aside h2{font:600 26px Man;letter-spacing:-.04em}
-.work aside .primary{white-space:normal;text-align:center;max-width:100%;font-size:16px}
+.work form{min-width:0}
+.work form output{display:block;overflow-wrap:anywhere;margin-top:12px}
+.work form button:disabled{opacity:.55;cursor:default}
+.work form textarea{resize:vertical}
+.work #challenge{margin-bottom:14px}
+.night .work form :is(input,textarea){background:#242727;color:#eeeae2}
+@media(max-width:420px){main.work form{padding:10px 0;border:none}}
