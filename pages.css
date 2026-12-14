@@ -4,9 +4,8 @@ header .brand{display:flex;align-items:center;gap:12px;font:650 22px Man;letter-
 .brand span{padding-top:0px}
 .brand svg{width:37px}
 header{height:78px}
-main h1,main .chapter h2,main .steel h4,main.work h1,main .copy h1,main .bench h1,main .method h2{font-family:Man,Arial,sans-serif;font-weight:600;letter-spacing:-.055em}
+main h1,main .chapter h2,main .method h2{font-family:Man,Arial,sans-serif;font-weight:600;letter-spacing:-.055em}
 main .chapter h2,main .method h2{font-size:clamp(39px,4vw,55px)}
-main .steel h4{font-size:clamp(29px,3vw,42px)}
 main.work p{font:18px/1.49 Plex;max-width:50ch;margin:18px 0}
 main.work{align-items:start}
 main.work form{padding:25px;border:1px solid var(--line);border-radius:8px}
@@ -26,3 +25,39 @@ main.work form{padding:25px;border:1px solid var(--line);border-radius:8px}
 .work #challenge{margin-bottom:14px}
 .night .work form :is(input,textarea){background:#242727;color:#eeeae2}
 @media(max-width:420px){main.work form{padding:10px 0;border:none}}
+
+/* Shared experiment pages */
+body.experiment {max-width:1170px; --opening-space:clamp(32px,4vw,48px)}
+.experiment header {height:78px}
+.experiment main.report {padding-top:0}
+.experiment main>:first-child {padding-top:var(--opening-space)}
+.experiment main h1 {
+  font-size:clamp(36px,4vw,55px);
+  line-height:1.08;
+  max-width:30ch;
+  margin:16px 0 18px;
+  text-wrap:balance;
+}
+.experiment main>:first-child small:first-child {display:block; font:500 14px/1.4 Plex; letter-spacing:.01em}
+.experiment .hero {min-height:0; align-items:start; column-gap:6%; padding-bottom:var(--opening-space)}
+.experiment .copy p {font:18px/1.5 Plex; letter-spacing:normal; margin:0 0 24px; max-width:48ch}
+.experiment .report .steel {margin-top:24px}
+@media(max-width:850px) {
+  .experiment .inspectionTitle {max-width:610px; margin-inline:auto}
+}
+@media(max-width:760px) {
+  body.experiment {--opening-space:24px}
+  .experiment header {height:65px}
+  .experiment main h1 {font-size:clamp(32px,8.5vw,39px); margin:12px 0 16px}
+  .experiment .bench h1 {margin:0 0 4px}
+  .experiment .copy p {font-size:16px}
+  .experiment .hero {row-gap:16px}
+}
+@media(max-width:440px) {
+  .experiment header .brand {font-size:17px}
+  .experiment header nav {gap:6px}
+  .experiment header nav a {white-space:nowrap; font-size:12px}
+}
+@media(max-width:375px) {
+  .experiment header .brand span {display:none}
+}
