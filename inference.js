@@ -17,7 +17,7 @@ function compare(a,b){
  const rms=Math.sqrt(diff.reduce((sum,d)=>sum+d*d,0)/n)
  return {diff,alignment:{scale,shift,sd,rms}}
 }
-onmessage=async({data:{w,h,backend}})=>{
+onmessage=async({data:{w,h,backend,timingOnly}})=>{
  try{
  if(backend==='webgpu'&&!(await navigator.gpu?.requestAdapter()))throw Error('No WebGPU adapter available. Try WASM.')
  const n=w*h, t=now()
@@ -62,6 +62,10 @@ onmessage=async({data:{w,h,backend}})=>{
  for(let i=1;i<=3;i++){
   status('Measuring warm pass '+i+' of 3…')
   previous=sample;sample=await run();warm.push(sample.timing)
+ }
+ if(timingOnly){
+  postMessage({warm})
+  return
  }
  status('Checking the mirrored portrait…')
  const mirrored=await run(true)

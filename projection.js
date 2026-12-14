@@ -73,9 +73,10 @@ function draw(){
 }
 function select(name){
  document.querySelector('.wipe').hidden=name!=='split'
+ document.querySelector('.credit').hidden=!['split','relief'].includes(name)
  mode=name;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.mode===mode)))
  $('manipulate').hidden=mode!=='relief'
- $('caption').textContent={photo:'My portrait · The input to this demo',split:'Blue to peach · Far to near · Pretrained Depth Anything V2',overlay:'MediaPipe  /  Estimated facial landmarks',relief:'One view leaves gaps behind visible surfaces.'}[mode]
+ $('caption').textContent={photo:'My portrait · The input to this demo',split:'One photograph, estimated depth. Drag the divider to compare them.',overlay:'MediaPipe  /  Estimated facial landmarks',relief:'One view leaves gaps behind visible surfaces.'}[mode]
  draw()
 }
 $('seam').oninput=draw

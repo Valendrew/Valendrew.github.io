@@ -24,9 +24,9 @@
    ctx.fillStyle='white';ctx.font='15px Plex';ctx.fillText(i?'Prediction':'Input',left+10,19)
   }
   const boundary=marks.filter(p=>p.x>=296&&p.x<=313&&p.y>=180&&p.y<330).length
-  el('decision').textContent=boundary>8?'The sheet edge triggers a false alarm.':boundary?'Fewer marks on the edge.':'The false line clears. Some noise remains.'
-  el('edgeStatus').textContent=hard?'Edges included':'No edge examples'
-  el('edge').textContent=hard?'Reset':'Train with edges'
+  el('decision').textContent=boundary>8?'The long gold line on the left is a false alarm.':boundary?'Fewer marks on the edge.':'The edge clears. The scratch and a few stray marks remain.'
+  el('edgeStatus').textContent=hard?'Trained with edges':'Trained without edges'
+  el('edge').textContent=hard?'Reset':'Retrain with harmless edges'
   el('edge').setAttribute('aria-pressed',String(hard))
   canvas.setAttribute('aria-label','Steel photo and predicted marks in gold. Cyan outlines the labelled defect. '+el('decision').textContent)
  }

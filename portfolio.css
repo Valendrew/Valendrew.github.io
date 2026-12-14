@@ -1,0 +1,101 @@
+/* A compact directory alongside the links in each section. */
+.experiments {position:relative; z-index:5; margin:0; border:0; padding:0}
+.experiments summary {display:flex; align-items:center; gap:9px; cursor:pointer; font:600 15px Man; list-style:none; margin:0}
+.experiments summary::-webkit-details-marker {display:none}
+.experiments summary::after {content:""; width:6px; height:6px; border:solid currentColor; border-width:0 1.5px 1.5px 0; transform:translateY(-2px) rotate(45deg)}
+.experiments[open] summary::after {transform:translateY(2px) rotate(225deg)}
+.experiments div {position:absolute; top:calc(100% + 15px); left:-16px; width:max-content; background:#faf9f5; border:1px solid var(--border); border-radius:8px; padding:6px; box-shadow:0 10px 24px #15191517}
+.night .experiments div {background:#232827}
+nav .experiments div a {display:block; padding:11px 13px; font:15px Plex; border-radius:4px}
+.experiments a:is(:hover,:focus-visible) {background:#8882; text-decoration:none}
+
+.stack {display:flex; align-items:center; flex-wrap:wrap; gap:9px 16px; margin:0 0 20px; padding:0; list-style:none; color:var(--dim)}
+.stack li {display:flex; gap:6px; align-items:center; font:14px/1.35 Plex; white-space:nowrap}
+.stack svg {width:16px; height:16px; fill:currentColor; color:var(--ink,#436774)}
+.night .stack svg {color:color-mix(in srgb,var(--ink,#436774) 48%,white)}
+.stack li:has([href$="#pytorch"]),.stack li:has([href$="#rabbitmq"]),.stack li:has([href$="#tensorflow"]) {--ink:#bd5029}
+.stack li:has([href$="#webassembly"]),.stack li:has([href$="#reflex"]),.stack li:has([href$="#dvc"]) {--ink:#6754a2}
+.stack li:has([href$="#python"]),.stack li:has([href$="#docker"]),.stack li:has([href$="#microsoftazure"]),.stack li:has([href$="#scipy"]),.stack li:has([href$="#numpy"]) {--ink:#266c9c}
+.stack li:has([href$="#scikitlearn"]) {--ink:#a5610e}
+.stack li:has([href$="#celery"]),.stack li:has([href$="#opencv"]) {--ink:#407650}
+.short .bio>p {font-size:clamp(17px,1.48vw,21px); max-width:52ch; margin:0 0 14px}
+.short .profileStudy p,.short .cases article>p,.short .runtime p {margin:10px 0 16px; max-width:60ch}
+.short .cases article {grid-template-rows:auto}
+.short .promptLine {font:500 17px/1.38 Man; padding:15px 15px 0; text-wrap:pretty}
+.key,#trackNote {display:flex; align-items:center; min-height:46px; gap:16px; font:14px/1.35 Plex; padding:8px 15px; color:#e1e9e4}
+.key span {display:flex; gap:7px; align-items:center}
+.key span::before {content:""; width:8px; height:13px; border:1px solid #a6ffff}
+.key span+span::before {width:3px; height:14px; background:#ffcb74; border:0}
+.short .under,.short #tracking .instrument {min-height:72px; gap:10px; padding:10px 15px; align-items:center}
+#frameRead {font:14px Plex; letter-spacing:0; white-space:nowrap}
+.short #lock {min-width:72px}
+.short #frame {width:100%; min-width:0}
+.short .under button {max-width:48%; white-space:normal; flex-shrink:0}
+.short .runtime,.short .tools {border-top:1px solid var(--line); padding:40px 0}
+.short .runtime {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5%; align-items:center}
+.runtime a {text-decoration:underline; text-decoration-color:var(--line); text-underline-offset:5px}
+.runtime a:hover {text-decoration-color:currentColor}
+.short .quick {margin:0; width:100%; align-self:center}
+.quickBody {padding:16px; font:500 18px/1.35 Man}
+.stages {display:grid; grid-template-columns:1fr 1.45fr 1fr; margin:16px 0 12px; font:14px/1.4 Plex; color:#c3d5d1}
+.stages span+span {padding-left:12px; border-left:1px solid #ffffff36}
+.stages b {display:block; font:500 19px Plex; color:#ffcf88; font-variant-numeric:tabular-nums}
+#quickStatus {font:14px/1.4 Plex; color:#d5dedb; margin:10px 0 14px; min-height:2.8em}
+#quickRun {background:#f1eee5; color:#202523; border-radius:4px; padding:10px 14px; font-size:14px}
+#quickRun:hover {background:#ffdfb4}
+.short .tools h2 {font-size:25px}
+.short .tools p {max-width:85ch; margin-bottom:18px}
+.tools .stack {margin-bottom:0}
+@media(min-width:761px) {
+  @supports(grid-template-rows:subgrid) {
+    #experience.cases {grid-template-rows:repeat(9,auto)}
+    #experience #inspection,#experience #tracking {grid-row:1/10}
+    #experience article>figure {
+      display:grid; grid-template-rows:subgrid; grid-row:4/9; width:100%;
+      align-self:stretch; align-items:stretch; grid-template-columns:minmax(0,1fr)
+    }
+    #experience figure canvas {align-self:center; width:100%}
+    #experience article>:last-child {grid-row:9}
+  }
+}
+@media(max-width:980px) {
+  .brand span {font-size:14px}
+  header nav {gap:15px}
+  .short .under {flex-wrap:wrap}
+  .short .under button {max-width:100%}
+  .short .runtime p,.short .profileStudy p,.short .cases article>p {font-size:16px}
+}
+@media(max-width:760px) {
+  header .brand span,header button.theme span {display:none}
+  header nav {gap:14px}
+  header .experiments summary {font-size:14px}
+  header nav .contact {display:block; white-space:nowrap}
+  .short .runtime {display:block}
+  .short .quick {margin-top:22px}
+  .short .tools,.short .runtime {padding:28px 0}
+  .short .tools p {font-size:16px}
+  .short .profileStudy {padding-top:22px}
+  .short .cases article+article {padding-top:30px}
+  .short .promptLine {min-height:0}
+  .short .under,.short #tracking .instrument {min-height:58px}
+  .stack {gap:8px 13px}
+  .stack li {font-size:13px}
+  .short .under {gap:8px}
+  .short .instrumentTitle,.short .topline,.key,#trackNote {font-size:13px}
+  #frameRead {font-size:12px}
+  .short #lock {min-width:57px}
+  .short .cases article {display:block}
+}
+@media(max-width:385px) {
+  header nav {gap:6px}
+  header nav .contact,header .experiments summary {font-size:12px}
+  .short .under,.short #tracking .instrument,.key,#trackNote {padding-inline:10px}
+  .stages,.key {font-size:12px}
+  .stages b {font-size:15px}
+}
+.credit {display:block; text-align:center; font:13px Plex; color:var(--dim); margin-top:4px}
+.credit[hidden] {display:none}
+@media(max-width:980px) {
+  .short .topline,.short .instrumentTitle {padding-inline:10px; font-size:12px}
+}
+.short .profileStudy p {text-wrap:balance}

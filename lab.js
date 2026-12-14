@@ -72,6 +72,12 @@ function show(data){
  runs.push(r)
  const mid=[...r.warm].sort((a,b)=>a.total-b.total)[1]
  $('numbers').innerHTML='<div>Warm median<b>'+ms(mid.total)+'</b></div><div>Mirror disagreement<b>'+r.alignment.rms.toFixed(3)+' σ</b></div>'
+ const historyTable=$('history')
+ const row=historyTable.tBodies[0].insertRow()
+ for(const value of [r.backend.toUpperCase(),r.w+'×'+r.h,ms(mid.total),r.alignment.rms.toFixed(3)+' σ']){
+  row.insertCell().textContent=value
+ }
+ historyTable.hidden=runs.length<2
  const stages=[['Prepare',mid.prepare],['Inference + readback',mid.inferenceAndReadback],['Output',mid.postprocess]]
  $('latency').innerHTML='<div class="timeline">'+stages.map(([label,n])=>'<span style="width:'+100*n/mid.total+'%" title="'+label+' '+ms(n)+'"></span>').join('')+'</div><div class="timings">'+stages.map(([label,n])=>'<span>'+label+'<br>'+ms(n)+'</span>').join('')+'</div>'
  const rows={'Read files + decode':r.loadAndDecode,'Verify weights':r.verify,'Create session':r.session,'First prediction':r.cold.total,'Median pass · prepare':mid.prepare,'Inference + CPU readback':mid.inferenceAndReadback,'Normalise output':mid.postprocess,'Separate mirror pass':r.mirror.total,'Draw heatmap (excludes paint)':r.disagreementDrawCPU}

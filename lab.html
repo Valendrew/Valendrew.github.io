@@ -1,23 +1,27 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="av.svg"><title>Portrait depth test · Andrea Valente</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="av.svg"><title>On-device inference and mirror test · Andrea Valente</title>
 <script src="theme.js"></script><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="pages.css"><link rel="stylesheet" href="lab.css">
-<link rel="stylesheet" href="theme.css"></head><body><header><a class="brand" href="index.html"><svg viewBox="0 0 56 36" width="46" height="32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 32 17 4l15 28M10 19h15M23 4l15 28L53 4"/><path stroke-width="1" d="M35 4h9m-4.5-3v6M1 22v-6h5M50 24v6h-5"/></svg><span>Andrea <em>Valente</em></span></a><nav><button type="button" class="theme" aria-label="Switch to dark theme"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg><span>Dark</span></button><a href="index.html#tracking">← Portfolio</a></nav></header>
+<link rel="stylesheet" href="theme.css"></head><body><header><a class="brand" href="index.html"><svg viewBox="0 0 56 36" width="46" height="32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 32 17 4l15 28M10 19h15M23 4l15 28L53 4"/><path stroke-width="1" d="M35 4h9m-4.5-3v6M1 22v-6h5M50 24v6h-5"/></svg><span>Andrea <em>Valente</em></span></a><nav><button type="button" class="theme" aria-label="Switch to dark theme"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg><span>Dark</span></button><a href="index.html#inference">← Portfolio</a></nav></header>
 <main><section class="bench"><div>
 <small>Browser inference / Relative depth</small>
-<h1>Does the depth change when I flip the photo?</h1>
-<p>The same face should have the same shape in a mirror. Run a pretrained model on my portrait, then compare a mirrored input with an unchanged one.</p>
+<h1>How fast and consistent is depth estimation?</h1>
+<p>Time a depth prediction on your device, from a decoded photo to a usable depth map. Then see how much the result changes when the same portrait is flipped. Try another runtime or input size to compare runs.</p>
 <div class="opts"><label>Runtime<select id="backend"><option value="wasm">WASM · CPU</option><option value="webgpu">WebGPU</option></select></label><label>Input pixels<select id="res"><option>210 × 280</option><option>294 × 392</option><option>378 × 504</option></select></label></div>
 <button class="primary" id="run">Run on this device ↗</button> <button id="stop" hidden>Stop</button>
 <p id="progress" role="status">Loads about 120 MB on demand. The photograph stays in your browser.</p>
-<div id="metrics" hidden><div id="numbers"></div><div id="latency"></div><p id="control"></p><details open><summary>Timing breakdown</summary><div id="rows"></div></details><button id="export">Download run history ↓</button></div>
+<div id="metrics" hidden><div id="numbers"></div><div id="latency"></div><p id="control"></p><details open><summary>Timing breakdown</summary><div id="rows"></div></details><table id="history" hidden><caption>Runs on this page</caption>
+<thead><tr><th>Runtime</th><th>Input</th><th>Warm median</th><th>Mirror difference</th></tr></thead>
+<tbody></tbody></table>
+<button id="export">Download run history ↓</button></div>
 </div>
 <figure><div class="frame"><img id="photo" src="portrait.jpeg" alt="Andrea Valente"><canvas hidden id="surface" width="840" height="920" aria-label="Rendered result from this run"></canvas></div>
 <div id="views" hidden><div class="tabs"><button>Photo</button><button>Depth</button><button>Normals</button><button>RGB points</button><button>Disagreement</button></div>
 <div id="camera" hidden><label>Orbit<input id="angle" type="range" min="-40" max="40" value="16"></label><label>Field of view<input id="fov" type="range" min="25" max="90" value="48"></label></div></div>
 <figcaption id="note">Input photograph · No inference yet</figcaption></figure></section>
 <section class="method"><h2>What the test measures</h2><div>
-<p>I run Depth Anything V2 Small on the original and a pixel-exact horizontal flip. After reversing the flip, I fit a scale and offset by least squares over the whole image. This removes global differences in relative depth. The map shows what remains, including the background.</p>
+<h3>Time to a usable prediction</h3><p>Each run starts a fresh worker and session. I time one first pass and three warm passes, then compare the last two warm outputs as a control and the last output against a mirrored pass. Timing starts with a decoded portrait and ends with a normalised CPU depth map. It excludes the separate mirror pass, message delivery and display. WebGPU can assign some operations to the CPU.</p>
+<h3>Mirror consistency</h3><p>I run Depth Anything V2 Small on the original and a pixel-exact horizontal flip. After reversing the flip, I fit a scale and offset by least squares over the whole image. This removes global differences in relative depth. The map shows what remains, including the background.</p>
 <p>The score is the root mean square residual divided by the original map’s standard deviation. Zero means the maps agree after alignment. Both can still be wrong. To check physical dimensions I’d need a scale reference and independent measurements.</p>
-<p>Each run starts a fresh worker and session. I time one first pass and three warm passes, then compare the last two warm outputs as a control and the last output against a mirrored pass. Timing starts with a decoded portrait and ends with a normalised CPU depth map. It excludes the separate mirror pass, message delivery and display. WebGPU can assign some operations to the CPU.</p>
+
 <p>The benchmark, consistency check and renderer are specific to this experiment. The network uses publicly available pretrained weights.</p>
 <div class="links"><a href="inference.js">Worker ↗</a><a href="lab.js">Renderer ↗</a><a href="https://huggingface.co/onnx-community/depth-anything-v2-small">Model ↗</a></div></div></section></main>
 <script src="lab.js"></script></html>

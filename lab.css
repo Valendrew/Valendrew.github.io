@@ -7,3 +7,10 @@ body{max-width:1180px}.bench,.method{display:grid;grid-template-columns:1fr 1fr;
 .timeline span:first-child,.timings span:first-child:before{background:#ce985a}
 .timeline span:last-child,.timings span:last-child:before{background:#8993b8}
 .timings span:before{content:'';display:inline-block;width:8px;height:8px;margin-right:5px}
+
+#history {margin:20px 0 8px; width:100%; table-layout:fixed; border-collapse:collapse; font:14px/1.45 Plex; font-variant-numeric:tabular-nums}
+#history caption,.method h3 {text-align:left; font:600 17px Man; margin:0 0 10px}
+#history :is(th,td) {text-align:left; border-bottom:1px solid var(--line); padding:7px 3px; overflow-wrap:anywhere}
+#history tr:last-child td {background:#80988919}
+.method h3:not(:first-child) {margin-top:24px}
+@media(max-width:400px) {#history {font-size:12px}}
