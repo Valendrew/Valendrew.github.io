@@ -14,7 +14,7 @@ npx esbuild scene.js --bundle --minify --outfile=desk.js
 
 To reproduce the depth field, run from this folder with Node, onnxruntime-node 1.21.0 and playwright-core, CHROMIUM_PATH pointing to your Chromium executable, and the ONNX checkpoint in engine/small.onnx. Run node infer.cjs. No photograph is sent to a service.
 
-The compact homepage reuses the portrait, a simulated tracking sequence and a neural inspection example. The comparison lives in inspection.html and inspection-night.html. The thesis and desk simulation are linked through shape.html and shape-night.html. mini.js uses the same detector as the full comparison and shows a cropped example from linear1.jpg. The portrait uses a separate pretrained model. Public thesis abstract at https://amslaurea.unibo.it/id/eprint/31791/
+The compact homepage reuses the portrait, a simulated tracking sequence and a neural inspection example. The comparison lives in inspection.html. The thesis and desk simulation are linked through shape.html. mini.js uses the same detector as the full comparison and shows a cropped example from linear1.jpg. The portrait uses a separate pretrained model. Public thesis abstract at https://amslaurea.unibo.it/id/eprint/31791/
 
 ## Portrait test
 

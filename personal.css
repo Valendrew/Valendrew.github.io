@@ -1,6 +1,6 @@
 html{background:#f8f6f0;color:#202322;--line:#cfcfc6}
 body{max-width:1170px;--paper:#efeee8;--dim:#525b58;--text:#202523;--border:#cecec5}
-body.night{--dim:#c3cbc6;--line:#454a47}
+.night body{--dim:#c3cbc6;--line:#454a47}
 header{height:78px}
 .brand,.theme,.availability,.kitchen summary,footer div{display:flex;align-items:center;gap:12px}
 .brand{font:600 17px Man;letter-spacing:-.045em}.brand svg{margin-right:3px}

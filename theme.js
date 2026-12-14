@@ -1,21 +1,43 @@
 (() => {
-  const preference = window.matchMedia('(prefers-color-scheme: dark)');
-  let saved;
-  try { saved = localStorage.getItem('portfolio-theme'); } catch {}
-  if (saved === 'light' || saved === 'dark') document.documentElement.dataset.theme = saved;
-  const isDark = () => document.documentElement.dataset.theme
-    ? document.documentElement.dataset.theme === 'dark' : preference.matches;
+  const root = document.documentElement;
+  const system = matchMedia('(prefers-color-scheme: dark)');
+  const key = 'portfolio-theme';
+  let override;
+  function read() {
+    try {
+      const value = localStorage.getItem(key);
+      override = ['light', 'dark'].includes(value) ? value : null;
+    } catch { /* Keep the current tab usable with blocked storage. */ }
+  }
+  function apply() {
+    const dark = override ? override === 'dark' : system.matches;
+    const changed = root.classList.contains('night') !== dark;
+    root.classList.toggle('night', dark);
+    const button = document.querySelector('button.theme');
+    if (button) {
+      const target = dark ? 'light' : 'dark';
+      button.setAttribute('aria-label', 'Switch to ' + target + ' theme');
+      button.title = (override ? 'Custom theme' : 'Following system') + ' · Switch to ' + target;
+      button.querySelector('span').textContent = dark ? 'Light' : 'Dark';
+    }
+    if (changed) window.dispatchEvent(new Event('themechange'));
+  }
+  function sync() { read(); apply(); }
+  sync();
+  system.addEventListener('change', apply);
+  window.addEventListener('storage', e => { if (!e.key || e.key === key) sync(); });
+  window.addEventListener('pageshow', e => { if (e.persisted) sync(); });
   document.addEventListener('DOMContentLoaded', () => {
-    const button = document.querySelector('.theme-toggle');
-    const update = () => button.setAttribute('aria-pressed', String(isDark()));
-    button.hidden = false;
-    update();
-    preference.addEventListener('change', update);
-    button.addEventListener('click', () => {
-      const theme = isDark() ? 'light' : 'dark';
-      document.documentElement.dataset.theme = theme;
-      try { localStorage.setItem('portfolio-theme', theme); } catch {}
-      update();
+    apply();
+    document.querySelector('button.theme').addEventListener('click', () => {
+      const next = root.classList.contains('night') ? 'light' : 'dark';
+      // Choosing the current system colour restores automatic switching.
+      override = (next === 'dark') === system.matches ? null : next;
+      try {
+        if (override) localStorage.setItem(key, override);
+        else localStorage.removeItem(key);
+      } catch {}
+      apply();
     });
   });
 })();

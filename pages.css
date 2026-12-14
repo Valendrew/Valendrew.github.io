@@ -1,5 +1,5 @@
 html:root{background:#f8f6f0;color:#202322;--line:#cfcfc6}
-body:not(.night){max-width:1170px}
+body{max-width:1170px}
 header .brand{display:flex;align-items:center;gap:12px;font:650 22px Man;letter-spacing:-.05em}
 .brand span{padding-top:0px}
 .brand svg{width:37px}
@@ -11,8 +11,6 @@ main.work p{font:18px/1.49 Plex;max-width:50ch;margin:18px 0}
 main.work{align-items:start}
 main.work form{padding:25px;border:1px solid var(--line);border-radius:8px}
 .night footer{color:#c3cbc6}
-@media(prefers-color-scheme:dark){html:root:has(.bench){background:#191d1d;color:#edece6;--line:#555}}
-html:root:has(.night){background:#181b1c}
 @media(max-width:760px){header .brand{gap:7px;font-size:21px}header .brand svg{width:28px}main.work form{padding:15px}header{height:65px}header nav a,header>a:not(.brand){font-size:13px}}
 .brand em{font-weight:430;font-style:normal}
 .work details{border-top:1px solid var(--line);font-size:16px}

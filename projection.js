@@ -1,6 +1,6 @@
 // Orthographic, 2.5D relief from a single relative-depth map. No hidden geometry.
 const $=id=>document.getElementById(id),canvas=$('portrait'),ctx=canvas.getContext('2d')
-const pic=new Image(),night=document.body.classList.contains('night')
+const pic=new Image()
 const w=518,h=686,buttons=[...document.querySelectorAll('[data-mode]')]
 let mode='split'
 const scale=1210,aspect=3967/2975
@@ -54,7 +54,7 @@ function draw(){
  if(split||mode==='relief'){
   if(split&&straight){ctx.putImageData(straight,0,0,cut,0,1000-cut,940);return}
   const img=ctx.createImageData(1000,940),rgba=img.data,buffer=new Float32Array(940000);buffer.fill(-Infinity)
-  const bg=night?[28,30,30]:[232,233,229]
+  const bg=document.documentElement.classList.contains('night')?[28,30,30]:[232,233,229]
   for(let j=0;j<rgba.length;j+=4){rgba[j]=bg[0];rgba[j+1]=bg[1];rgba[j+2]=bg[2];rgba[j+3]=255}
   for(const [x,y,d,r,g,b] of grid){
    const u=Math.round(500+x*C+d*S),v=Math.round(y),distance=d*C-x*S
@@ -81,4 +81,5 @@ function select(name){
 $('seam').oninput=draw
 buttons.forEach(b=>b.onclick=()=>select(b.dataset.mode))
 $('angle').oninput=draw
+window.addEventListener('themechange',()=>{ straight=null; draw() })
 pic.onload=()=>select(mode);pic.src='portrait.jpeg'

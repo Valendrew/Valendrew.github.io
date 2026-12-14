@@ -1,5 +1,5 @@
 body{--paper:#eef0ec;--dim:#545d59;--text:#202625;--accent:#42685f;--border:#c9cfc9}
-body.night{--paper:#242928;--dim:#c2cbc7;--text:#f7f6f1;--accent:#b4d2c8;--border:#48534f}
+.night body{--paper:#242928;--dim:#c2cbc7;--text:#f7f6f1;--accent:#b4d2c8;--border:#48534f}
 h4{font:600 clamp(24px,2.4vw,36px)/1.16 Man;letter-spacing:-.05em;margin:8px 0}
 .area figure:not(.steel),.stage{border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--paper)}
 .area figure:not(.steel) figcaption{padding:13px 15px;border-top:1px solid var(--border);align-items:center}

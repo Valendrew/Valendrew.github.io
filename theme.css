@@ -1,0 +1,8 @@
+html:root.night{background:#181b1c;color:#eeeae2;color-scheme:dark;--line:#454a47}
+.night small,.night footer{color:#c3cbc6}
+.night .primary{background:#f0ede7;color:#222}
+.night select,.night select option{background:#242727;color:#eeeae2}
+header button.theme{display:inline-flex;align-items:center;justify-content:center;min-height:40px;min-width:32px;gap:7px}
+header button.theme span{font:15px Plex;min-width:34px;text-align:left}
+@media(max-width:760px){header button.theme span{display:none}header nav{gap:10px}header{gap:8px}}
+@media(max-width:370px){header .brand span{font-size:15px}header .brand svg{width:24px}header nav{gap:5px}}
