@@ -17,27 +17,30 @@
 <meta name="twitter:image" content="https://valendrew.dev/assets/portfolio-preview.png?v=2">
 <meta name="twitter:image:alt" content="Andrea Valente, Computer Vision &amp; AI Engineer. His portrait is split between a photograph and its estimated depth map.">
 <script src="theme.js"></script><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="portrait.css"><link rel="stylesheet" href="instruments.css"><link rel="stylesheet" href="compact.css"><link rel="stylesheet" href="personal.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="portfolio.css"></head>
-<body><header><a class="brand" href="index.html" aria-label="Andrea Valente home"><svg viewBox="0 0 56 36" width="46" height="32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 32 17 4l15 28M10 19h15M23 4l15 28L53 4"/><path stroke-width="1" d="M35 4h9m-4.5-3v6M1 22v-6h5M50 24v6h-5"/></svg><span>Computer vision &amp; AI engineer</span></a><nav>
-<details class="experiments"><summary>Experiments</summary>
-<div><a href="shape.html">3D reconstruction</a>
-<a href="inspection.html">Industrial inspection</a>
-<a href="tracking.html">6DoF pose tracking</a>
-<a href="lab.html">On-device inference</a></div>
+<body><header><a class="brand" href="index.html" aria-label="Andrea Valente home"><svg viewBox="0 0 56 36" width="46" height="32" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" aria-hidden="true"><path d="M2 32 17 4l15 28M10 19h15M23 4l15 28L53 4"/><path stroke-width="1" d="M35 4h9m-4.5-3v6M1 22v-6h5M50 24v6h-5"/></svg></a><nav>
+<details class="experiments"><summary>Work</summary>
+<div><a href="#shape">3D reconstruction</a>
+<a href="#inspection">Industrial inspection</a>
+<a href="#tracking">6DoF pose tracking</a>
+<a href="#inference">Efficient inference</a><a href="#tools">Tools</a><a href="#own">Personal projects</a></div>
 </details><button type="button" class="theme" aria-label="Switch to dark theme"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg><span>Dark</span></button><a href="https://github.com/Valendrew">GitHub ↗</a><a class="contact" href="work.html">Work with me ↗</a></nav></header><main class="short">
-<section class="intro" id="shape">
+<section class="intro">
 <div class="bio">
 <h1>Andrea <em>Valente</em></h1>
-<p>I’m a computer vision &amp; AI engineer with three years of experience in applied R&amp;D for clients in manufacturing and consumer products. I specialise in deep learning, 3D geometry and efficient inference.</p>
+<div class="role">Computer Vision &amp; AI Engineer</div>
+<p>I have three years of experience in applied R&amp;D for clients in manufacturing and consumer products. I specialise in deep learning, 3D geometry and efficient inference.</p>
 <div class="background"><div><strong>Consulting experience</strong><span>Sep 2023 – Aug 2026</span></div>
 <div><strong>MSc in <b class="degreeLong">Artificial Intelligence</b><b class="degreeShort">AI</b></strong><span>University of Bologna · 2024</span></div></div>
 <div class="availability">Open to full-time roles and freelance work</div>
-<div class="profileStudy"><h2><i>01</i>3D reconstruction</h2>
+<img class="mobilePortrait" src="portrait.jpeg" alt="Andrea Valente">
+<a class="explore" href="#shape">Explore my work <span aria-hidden="true">↓</span></a>
+</div>
+<div class="profileStudy" id="shape"><h2><i>01</i>3D reconstruction</h2>
 <p>I reconstruct 3D shapes from images and noisy point clouds, combining deep learning, geometric fitting and numerical optimisation. I compare the results with reference measurements and check how consistently I can reproduce them.</p>
 <ul class="stack" aria-label="Technologies I use"><li><svg aria-hidden="true"><use href="assets/stack.svg#python"/></svg>Python</li><li><svg aria-hidden="true"><use href="assets/stack.svg#pytorch"/></svg>PyTorch3D</li><li><svg aria-hidden="true"><use href="assets/stack.svg#open3d"/></svg>Open3D</li><li><svg aria-hidden="true"><use href="assets/stack.svg#numpy"/></svg>NumPy</li><li><svg aria-hidden="true"><use href="assets/stack.svg#scipy"/></svg>SciPy</li></ul>
 <a href="shape.html">Can you trust a 3D reconstruction? ↗</a></div>
-</div>
 <div class="viewer">
-<div class="stage"><canvas id="portrait" width="1000" height="940" aria-label="Andrea’s portrait beside a relief computed from the same photograph."></canvas><div class="wipe"><input id="seam" type="range" min="0" max="100" value="55" aria-label="Reveal portrait or depth"><span class="guide"><b>‹&nbsp;›</b></span></div></div>
+<div class="stage"><canvas id="portrait" width="1000" height="940" aria-label="Andrea’s portrait beside a relief computed from the same photograph."></canvas><img class="still" src="portrait.jpeg" alt="Andrea Valente"><div class="wipe"><input id="seam" type="range" min="0" max="100" value="55" aria-label="Reveal portrait or depth"><span class="guide"><b>‹&nbsp;›</b></span></div></div>
 <div class="scanPrompt"><span>Could this replace a 3D scanner?</span> <button id="turn">See it from the side ↻</button></div>
 <div class="switch"><button data-mode="photo">Photo</button><button data-mode="split" aria-pressed="true">Compare</button><button data-mode="overlay">Mesh</button><button data-mode="relief">Rotate</button></div>
 <div id="manipulate" hidden><label for="angle">View angle</label><input id="angle" type="range" min="-80" max="80" value="65"><output id="deg"></output></div>
@@ -45,7 +48,7 @@
 <small class="credit">Relative depth · Pretrained Depth Anything V2</small>
 </div>
 </section>
-<section class="cases" id="experience">
+<section id="experience" class="studies">
 <article id="inspection"><h2><i>02</i>Industrial inspection</h2>
 <p>I design and train neural networks for visual inspection, detecting defects and locating reference points used for geometric measurements. I investigate how training data, lighting and camera setup affect the reliability of the results.</p>
 <ul class="stack" aria-label="Technologies I use"><li><svg aria-hidden="true"><use href="assets/stack.svg#pytorch"/></svg>PyTorch</li><li><svg aria-hidden="true"><use href="assets/stack.svg#opencv"/></svg>OpenCV</li><li><svg aria-hidden="true"><use href="assets/stack.svg#scikitlearn"/></svg>scikit-learn</li><li><svg aria-hidden="true"><use href="assets/stack.svg#mlflow"/></svg>MLflow</li><li><svg aria-hidden="true"><use href="assets/stack.svg#dvc"/></svg>DVC</li></ul>
@@ -81,7 +84,7 @@
 <div id="quickStatus" role="status">Depth Anything V2 Small · Runs locally in your browser. About 120 MB on first use.</div>
 <button type="button" id="quickRun">Run on my device</button></div></figure>
 </section>
-<section class="tools"><h2>Engineering tools</h2>
+<section class="tools" id="tools"><h2>Engineering tools</h2>
 <p>I build software that helps researchers and domain specialists run experiments, compare models and investigate failures. I design interactive dashboards and reports around the questions they need to answer and the decisions they need to make.</p>
 <ul class="stack" aria-label="Technologies I use"><li><svg aria-hidden="true"><use href="assets/stack.svg#python"/></svg>Python</li><li><svg aria-hidden="true"><use href="assets/stack.svg#plotly"/></svg>Plotly</li><li><svg aria-hidden="true"><use href="assets/stack.svg#reflex"/></svg>Reflex</li><li><svg aria-hidden="true"><use href="assets/stack.svg#celery"/></svg>Celery</li><li><svg aria-hidden="true"><use href="assets/stack.svg#rabbitmq"/></svg>RabbitMQ</li><li><svg aria-hidden="true"><use href="assets/stack.svg#postgresql"/></svg>PostgreSQL</li><li><svg aria-hidden="true"><use href="assets/stack.svg#docker"/></svg>Docker</li><li><svg aria-hidden="true"><use href="assets/stack.svg#microsoftazure"/></svg>Azure</li></ul>
 </section>
