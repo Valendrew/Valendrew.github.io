@@ -10,7 +10,7 @@ async function render() {
   try {
     const page = await browser.newPage({ viewport: { width: 1200, height: 630 }, colorScheme: 'light' })
     await page.goto(pathToFileURL(path.join(root, 'index.html')).href)
-    await page.waitForFunction(() => document.querySelector('#caption').textContent.includes('Depth Anything'))
+    await page.waitForFunction(() => document.querySelector('#portrait').getContext('2d').getImageData(500,470,1,1).data[3] > 0)
     await page.evaluate(() => {
       const portrait = document.querySelector('#portrait')
       const logo = document.querySelector('.brand svg')

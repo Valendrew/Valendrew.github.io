@@ -1,10 +1,10 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="av.svg">
 <title>Andrea Valente · Computer Vision &amp; AI Engineer</title>
-<meta name="description" content="My work in computer vision, from 3D reconstruction and industrial inspection to real-time tracking and on-device inference.">
+<meta name="description" content="My work in computer vision, from 3D reconstruction and industrial inspection to 6DoF pose estimation and tracking and on-device inference.">
 <link rel="canonical" href="https://valendrew.dev/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Andrea Valente · Computer Vision &amp; AI Engineer">
-<meta property="og:description" content="My work in computer vision, from 3D reconstruction and industrial inspection to real-time tracking and on-device inference.">
+<meta property="og:description" content="My work in computer vision, from 3D reconstruction and industrial inspection to 6DoF pose estimation and tracking and on-device inference.">
 <meta property="og:url" content="https://valendrew.dev/">
 <meta property="og:image" content="https://valendrew.dev/assets/portfolio-preview.png?v=2">
 <meta property="og:image:width" content="1200">
@@ -13,7 +13,7 @@
 <meta property="og:image:alt" content="Andrea Valente, Computer Vision &amp; AI Engineer. His portrait is split between a photograph and its estimated depth map.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Andrea Valente · Computer Vision &amp; AI Engineer">
-<meta name="twitter:description" content="My work in computer vision, from 3D reconstruction and industrial inspection to real-time tracking and on-device inference.">
+<meta name="twitter:description" content="My work in computer vision, from 3D reconstruction and industrial inspection to 6DoF pose estimation and tracking and on-device inference.">
 <meta name="twitter:image" content="https://valendrew.dev/assets/portfolio-preview.png?v=2">
 <meta name="twitter:image:alt" content="Andrea Valente, Computer Vision &amp; AI Engineer. His portrait is split between a photograph and its estimated depth map.">
 <script src="theme.js"></script><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="portrait.css"><link rel="stylesheet" href="instruments.css"><link rel="stylesheet" href="compact.css"><link rel="stylesheet" href="personal.css"><link rel="stylesheet" href="theme.css"><link rel="stylesheet" href="portfolio.css"></head>
@@ -21,6 +21,7 @@
 <details class="experiments"><summary>Experiments</summary>
 <div><a href="shape.html">3D reconstruction</a>
 <a href="inspection.html">Industrial inspection</a>
+<a href="tracking.html">6DoF pose tracking</a>
 <a href="lab.html">On-device inference</a></div>
 </details><button type="button" class="theme" aria-label="Switch to dark theme"><svg width="17" height="17" viewBox="0 0 20 20" fill="none" stroke="currentColor" aria-hidden="true"><circle cx="10" cy="10" r="8"/><path d="M10 2a8 8 0 0 1 0 16Z" fill="currentColor"/></svg><span>Dark</span></button><a href="https://github.com/Valendrew">GitHub ↗</a><a class="contact" href="work.html">Work with me ↗</a></nav></header><main class="short">
 <section class="intro" id="shape">
@@ -37,9 +38,10 @@
 </div>
 <div class="viewer">
 <div class="stage"><canvas id="portrait" width="1000" height="940" aria-label="Andrea’s portrait beside a relief computed from the same photograph."></canvas><div class="wipe"><input id="seam" type="range" min="0" max="100" value="55" aria-label="Reveal portrait or depth"><span class="guide"><b>‹&nbsp;›</b></span></div></div>
+<div class="scanPrompt"><span>Could this replace a 3D scanner?</span> <button id="turn">See it from the side ↻</button></div>
 <div class="switch"><button data-mode="photo">Photo</button><button data-mode="split" aria-pressed="true">Compare</button><button data-mode="overlay">Mesh</button><button data-mode="relief">Rotate</button></div>
-<div id="manipulate" hidden><label for="angle">View angle</label><input id="angle" type="range" min="-32" max="32" value="18"><output id="deg"></output></div>
-<div id="caption">One photograph, estimated depth. Drag the divider to compare them.</div>
+<div id="manipulate" hidden><label for="angle">View angle</label><input id="angle" type="range" min="-80" max="80" value="65"><output id="deg"></output></div>
+<div id="caption">Drag the divider to compare the photo and its estimated depth.</div>
 <small class="credit">Relative depth · Pretrained Depth Anything V2</small>
 </div>
 </section>
@@ -54,11 +56,17 @@
 <div class="under"><span id="decision" aria-live="polite"></span><button id="edge">Retrain</button></div></figure>
 <a href="inspection.html">Compare detectors on 597 more images ↗</a>
 </article>
-<article id="tracking"><h2><i>03</i>Real-time tracking</h2>
-<p>I develop neural networks for 3D pose estimation and tracking from camera images. I combine camera geometry and temporal filtering to improve stability, and investigate how changes in viewpoint, lighting and occlusion affect tracking accuracy.</p>
+<article id="tracking"><h2><i>03</i>6DoF pose estimation &amp; tracking</h2>
+<p>I develop neural networks for 6DoF head pose estimation. They predict position and orientation in 3D from camera images. I combine camera geometry and temporal filtering to reduce jitter as the head moves.</p>
 <ul class="stack" aria-label="Technologies I use"><li><svg aria-hidden="true"><use href="assets/stack.svg#pytorch"/></svg>PyTorch</li><li>timm</li><li><svg aria-hidden="true"><use href="assets/stack.svg#opencv"/></svg>OpenCV</li><li><svg aria-hidden="true"><use href="assets/stack.svg#onnx"/></svg>ONNX</li><li><svg aria-hidden="true"><use href="assets/stack.svg#tensorflow"/></svg>TensorFlow Lite</li></ul>
-<figure><div class="promptLine">How does the tracker find the face again?</div><div class="instrumentTitle"><span>Tracking simulation</span><span id="phase"></span></div><canvas id="poses" width="1200" height="480" aria-label="A simulated sequence showing the search window moving with the face, then a wider search after tracking is lost."></canvas><div id="trackNote"></div><div class="instrument"><button type="button" id="lock">Play</button><output id="frameRead" class="readout"></output><input type="range" min="0" max="99" value="17" id="frame" aria-label="Tracking frame"></div></figure>
-<details><summary>How the tracker recovers</summary><p>The brackets show where the tracker looks for a face. It starts near the last prediction. When the face is obscured and confidence drops, the search widens. Drag the timeline to see when the tracker can narrow its search again.</p></details></article>
+<figure class="poseDemo">
+<div class="promptLine">Can you track a part when some of it is hidden?</div>
+<div class="instrumentTitle"><span>Simulated camera</span><span id="phase"></span></div>
+<canvas id="poses" width="1200" height="480" aria-label="Mechanical bracket with raw and filtered pose axes"></canvas>
+<div id="trackNote"></div>
+<div class="instrument"><button type="button" id="lock">Play</button><output id="frameRead"></output><input type="range" min="0" max="179" value="0" id="frame" aria-label="Tracking frame"></div>
+</figure>
+<a href="tracking.html">Try tracking with partial occlusion ↗</a></article>
 </section>
 <section class="runtime" id="inference">
 <div><h2><i>04</i>Efficient inference</h2>
@@ -85,4 +93,4 @@
 <p>I built an MCP server and plugin that let Claude and Codex share the same Markdown notes. Each change comes with a receipt and can be undone if the entry hasn’t changed since.</p></article>
 </div></section>
 <section class="hire"><div><h2>What are you building?</h2><p>I can check what your cameras can measure, train a model on your data, optimise it for your hardware or build tools that help your team understand and evaluate the results.</p></div><a class="primary" href="work.html">Talk to me ↗</a></section>
-</main><footer><a class="dessert" href="desk.html?view=stapler" aria-label="Look closer at the desk experiment"><svg width="48" height="32" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><ellipse cx="24" cy="25" rx="22" ry="4"/><path d="M5 23 10 8Q11 3 24 3T38 8L43 23Q24 29 5 23Z" fill="#db9d3e" fill-opacity=".4"/><path d="M11 7q13 6 26 0M15 10l-3 11m21-11 3 11" opacity=".5"/><path d="M15 21h18v-2H18l15-3-1-3-17 4Z" fill="currentColor"/></svg></a><div><a href="https://github.com/Valendrew">GitHub ↗</a><a href="https://www.linkedin.com/in/andrea-valente0">LinkedIn ↗</a><a href="work.html">Contact ↗</a></div></footer><script src="mapping.js"></script><script src="depth.js"></script><script src="projection.js"></script><script src="figures.js"></script><script src="models.js"></script><script src="mini.js"></script><script src="portfolio.js"></script></body></html>
+</main><footer><a class="dessert" href="desk.html?view=stapler" aria-label="Look closer at the desk experiment"><svg width="48" height="32" viewBox="0 0 48 32" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><ellipse cx="24" cy="25" rx="22" ry="4"/><path d="M5 23 10 8Q11 3 24 3T38 8L43 23Q24 29 5 23Z" fill="#db9d3e" fill-opacity=".4"/><path d="M11 7q13 6 26 0M15 10l-3 11m21-11 3 11" opacity=".5"/><path d="M15 21h18v-2H18l15-3-1-3-17 4Z" fill="currentColor"/></svg></a><div><a href="https://github.com/Valendrew">GitHub ↗</a><a href="https://www.linkedin.com/in/andrea-valente0">LinkedIn ↗</a><a href="work.html">Contact ↗</a></div></footer><script src="depth.js"></script><script src="projection.js"></script><script src="tracking.bundle.js"></script><script src="models.js"></script><script src="mini.js"></script><script src="portfolio.js"></script></body></html>

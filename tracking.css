@@ -1,0 +1,28 @@
+.hero>div {min-width:0}
+.poseDemo {background:#1d2626; color:#edf0e9; margin:0; border-radius:7px; overflow:hidden}
+.poseDemo canvas {width:100%; height:auto; display:block; aspect-ratio:5/2}
+.instrumentTitle,.instrument,.copy label {display:flex; align-items:center; justify-content:space-between; gap:12px}
+.instrumentTitle,#trackNote,.instrument {font:14px/1.4 Plex; padding:12px 15px}
+.instrumentTitle {border-bottom:1px solid #ffffff24}
+.instrument {border-top:1px solid #ffffff24}
+#trackNote {min-height:64px}
+#frame {min-width:0; flex:1; accent-color:#e4c596}
+#frameRead {order:1; white-space:nowrap; font-variant-numeric:tabular-nums}
+#lock {background:#f1eee5; color:#202523; font:600 13px Man; border-radius:4px; padding:9px 12px; min-width:70px}
+.copy label,caption {font:600 16px Man}
+.copy input {width:100%; margin:12px 0 22px; accent-color:#47786e}
+.copy output {font:16px Plex}
+table {width:100%; font:16px Plex; font-variant-numeric:tabular-nums; border-collapse:collapse; text-align:right}
+caption {text-align:left; margin:22px 0 8px}
+th,td {padding:6px 0; border-bottom:1px solid var(--line)}
+th:first-child {text-align:left}
+.sample {font:14px/1.4 Plex; margin:10px 0 0}
+.explain {display:grid; grid-template-columns:46fr 54fr; gap:6%; border-top:1px solid var(--line); padding:36px 0 60px}
+.explain h2 {margin-top:0}
+.explain p {font:17px/1.5 Plex; margin:0 0 18px}
+.explain a {text-decoration:underline; text-underline-offset:4px}
+@media(max-width:760px){.explain {display:block}.instrumentTitle,#trackNote,.instrument {padding:10px; font-size:13px}}
+#frame {margin:0}
+.poseDemo canvas {cursor:default}
+#frameRead {font:14px Plex; font-variant-numeric:tabular-nums}
+.poseDemo + table th {font-weight:500}
